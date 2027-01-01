@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projet Digital — Il n'a jamais été aussi simple de faire du e-commerce avec l'IA.">
+<title>Projet Digital — Passe à l'action en e-commerce</title>
+<style>
+:root{--bg:#080808;--gold:#d8b66a;--gold2:#f1d995;--white:#f7f4ec;--muted:#b9b4a8;--line:rgba(216,182,106,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{min-height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.2em;color:var(--gold2);font-size:.9rem}.nav{font-size:.76rem;color:var(--muted);letter-spacing:.12em}
+.hero{min-height:68vh;display:flex;align-items:center;padding:76px 0 52px}.hero-inner{max-width:900px}
+.eyebrow{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:0 0 22px;opacity:0;animation:rise .7s .1s forwards}
+h1{font:500 clamp(2.8rem,7.5vw,6.2rem)/1.04 Georgia,serif;letter-spacing:-.045em;color:var(--gold2);margin:0;text-shadow:0 0 28px #d8b66a22;opacity:0;transform:translateY(20px);animation:rise .9s .25s forwards,glow 4s 1.3s infinite}
+.subtitle{max-width:610px;color:#d1cec6;font-size:clamp(1rem,2vw,1.16rem);margin:26px 0 32px;opacity:0;animation:rise .8s .5s forwards}
+.cta{display:inline-flex;gap:12px;align-items:center;padding:14px 24px;border:1px solid var(--gold);border-radius:3px;color:var(--gold2);font-size:.8rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;transition:.25s;opacity:0;animation:rise .8s .7s forwards}
+.cta:hover{background:var(--gold);color:#111;box-shadow:0 0 26px #d8b66a44;transform:translateY(-2px)}
+.section{padding:40px 0 92px}.kicker{color:var(--gold);font-size:.7rem;letter-spacing:.23em;text-transform:uppercase;margin:0 0 12px}.section h2{font:500 clamp(1.8rem,4vw,2.6rem)/1.15 Georgia,serif;color:var(--gold2);margin:0 0 12px}.intro{color:var(--muted);max-width:620px;margin:0 0 32px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.door-card{border:1px solid var(--line);background:linear-gradient(145deg,#171511,#0e0e0e);padding:15px;min-width:0;text-align:center}
+.door-card h3{font:500 1.25rem Georgia,serif;color:var(--gold2);margin:7px 0 14px}
+.door{height:245px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,#282116 0%,#0a0a0a 72%);border:1px solid #9c7b3b66;isolation:isolate}
+.door-frame{position:absolute;inset:13px 22px 0;border:5px solid #9b783c;box-shadow:inset 0 0 0 2px #e8cb8566,0 0 20px #d8b66a18;z-index:1;pointer-events:none}
+.logo{position:relative;z-index:2;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:850;letter-spacing:-.06em;color:#f5f1e8;text-shadow:0 2px 12px #000;opacity:1}
+.logo.vinted{font-family:Georgia,serif;font-weight:700;font-style:italic;color:#f1c6bd}
+.logo.ebay{font-family:Arial,sans-serif;letter-spacing:-.09em}.logo.ebay span:nth-child(1){color:#e53238}.logo.ebay span:nth-child(2){color:#0064d2}.logo.ebay span:nth-child(3){color:#f5af02}.logo.ebay span:nth-child(4){color:#86b817}
+.logo.leboncoin{font-size:1.25rem;letter-spacing:-.05em;color:#fff}
+.door-panel{position:absolute;z-index:3;inset:18px 27px 5px;background:linear-gradient(110deg,#302617,#15110b 48%,#3a2c17);border:2px solid var(--gold);box-shadow:8px 0 20px #0009;pointer-events:none;transition:transform .85s cubic-bezier(.2,.75,.2,1)}
+.door-panel:before{content:"";position:absolute;inset:12px;border:1px solid #d8b66a77}
+.door-panel:after{content:"";position:absolute;right:15px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold)}
+/* La porte glisse latéralement, sans pivoter ni s'ouvrir. */
+.door-card:hover .door-panel,.door-card:focus-within .door-panel,.door-card.is-open .door-panel{transform:translateX(-115%)}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:70px}
+.block{border:1px solid var(--line);padding:24px;background:linear-gradient(145deg,#171511,#0e0e0e);opacity:0;transform:translateY(16px)}
+.block.show{animation:rise .7s forwards}.num{font:1.4rem Georgia,serif;color:var(--gold)}.block h3{font:500 1.25rem Georgia,serif;color:var(--gold2);margin:12px 0 6px}.block p{color:var(--muted);font-size:.92rem;margin:0}.block-cta{display:inline-block;margin-top:20px;padding:10px 20px;border:1px solid var(--gold);border-radius:3px;color:var(--gold2);font-size:.75rem;font-weight:750;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;transition:background .25s,color .25s,transform .25s}.block-cta:hover{background:var(--gold);color:#111;transform:translateY(-2px)}.start-action{display:flex;justify-content:center;margin-top:24px}.start-action .block-cta{margin-top:0;padding:13px 30px}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:#817d73;font-size:.75rem}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}@keyframes glow{0%,100%{text-shadow:0 0 18px #d8b66a20}50%{text-shadow:0 0 34px #d8b66a66}}
+@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.nav{display:none}.hero{min-height:64vh;padding:62px 0}.doors,.blocks{grid-template-columns:1fr}.door{height:220px}.section{padding-top:28px}.door-card{padding:14px}}
+@media(hover:none){.door-card.is-open .door-panel{transform:translateX(-115%)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.eyebrow,h1,.subtitle,.cta,.block{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="#">PROJET DIGITAL.</a><span class="nav">APPRENDRE · ENTREPRENDRE · ÉVOLUER</span></header>
+<main>
+<section class="hero wrap"><div class="hero-inner">
+<p class="eyebrow">Une nouvelle façon d'entreprendre</p>
+<h1>Il n'a jamais été aussi simple de faire du e-commerce avec l'IA.</h1>
+<p class="subtitle">Découvre des méthodes concrètes pour apprendre à vendre en ligne et avancer à ton rythme.</p>
+<a class="cta" href="#plateformes">Commencer <span aria-hidden="true">↗</span></a>
+</div></section>
+<section class="section wrap" id="plateformes">
+<p class="kicker">Trois plateformes · De nouvelles possibilités</p>
+<h2>Choisis ta porte d'entrée.</h2>
+<p class="intro">Découvre les plateformes au cœur de notre approche.</p>
+<div class="doors">
+<article class="door-card" tabindex="0" aria-label="Vinted">
+<h3>Vinted</h3><div class="door"><div class="logo vinted">Vinted</div><div class="door-frame"></div><div class="door-panel"></div></div>
+</article>
+<article class="door-card" tabindex="0" aria-label="eBay">
+<h3>eBay</h3><div class="door"><div class="logo ebay"><span>e</span><span>B</span><span>a</span><span>y</span></div><div class="door-frame"></div><div class="door-panel"></div></div>
+</article>
+<article class="door-card" tabindex="0" aria-label="Le Bon Coin">
+<h3>Le Bon Coin</h3><div class="door"><div class="logo leboncoin">leboncoin</div><div class="door-frame"></div><div class="door-panel"></div></div>
+</article>
+</div>
+<div class="blocks">
+<article class="block"><span class="num">01</span><h3>Apprendre</h3><p>Revendre en ligne, étape par étape.</p></article>
+<article class="block"><span class="num">02</span><h3>Comprendre</h3><p>Des consignes claires, zéro jargon.</p></article>
+<article class="block"><span class="num">03</span><h3>Avancer</h3><p>À ton rythme, avec une communauté.</p></article>
+</div>
+<div class="start-action"><a class="block-cta" href="commencer.html">Commencer</a></div>
+</section>
+</main>
+<footer><div class="wrap">© 2027 Projet Digital. Vinted, eBay et Le Bon Coin sont des marques appartenant à leurs propriétaires respectifs.</div></footer>
+<script>
+const touchMode=window.matchMedia('(hover: none)').matches;
+if(touchMode){
+ document.querySelectorAll('.door-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+   const opening=!card.classList.contains('is-open');
+   document.querySelectorAll('.door-card').forEach(other=>other.classList.remove('is-open'));
+   if(opening) card.classList.add('is-open');
+  });
+ });
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}
+}),{threshold:.12});
+document.querySelectorAll('.block').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
